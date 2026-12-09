@@ -7,9 +7,12 @@ This repository holds its client configuration: a [Gemini CLI](https://github.co
 extension, a Cursor plugin manifest and setup notes for other MCP clients.
 
 Give it a barcode and it returns what ProductGuru has recorded for that product: name, brand, category and
-recorded specifications such as dimensions, weight or model number. For those products it also lists any
-product-safety recall notice from the government registers ProductGuru follows, with the agency's name, the date,
-the stated reason and a link to the agency's own notice.
+recorded specifications such as dimensions, weight or model number, plus any product-safety recall notice linked
+to that barcode in the government registers ProductGuru follows, with the agency's name, the date, the stated
+reason and a link to the agency's own notice. It can also filter those recall notices by issuing country, date, product category or brand, explain 30
+common washing-machine and dishwasher error codes from 8 brands, and list repairers in the EU.
+
+ProductGuru compiles public notices; it is not a government body. The issuing agency's notice is the record.
 
 ## Install in Gemini CLI
 
@@ -17,8 +20,8 @@ the stated reason and a link to the agency's own notice.
 gemini extensions install https://github.com/PROGU223/productguru-mcp
 ```
 
-Restart Gemini CLI, then check the connection with `/mcp`. You should see the `productguru` server with one tool,
-`product_lookup`.
+Restart Gemini CLI, then check the connection with `/mcp`. You should see the `productguru` server and its tools
+(listed below).
 
 No account, API key or sign-in is needed for this server.
 
@@ -104,34 +107,52 @@ The server is also listed in the [Official MCP Registry](https://registry.modelc
 
 - "Look up the barcode 3000121297768. Has it been recalled?"
 - "What product is EAN 5908274117071?"
+- "Show recall notices for the brand IKEA published since 2024-01-01."
+- "My Bosch dishwasher shows E15. What does it mean?"
+- "Find a washing-machine repairer in Lyon."
 
-## The tool
+## Tools
 
-| | |
-|---|---|
-| Name | `product_lookup` |
-| Input | `ean`: one EAN-13, EAN-8 or 12-digit UPC-A barcode (check digit validated) |
-| Returns | name, brand, category, recorded attributes, recall notices (agency, date, reason, notice link), the URL of the product's page on myproduct.guru |
-| Annotations | read-only, non-destructive, idempotent, closed-world |
+All tools are read-only, non-destructive, idempotent and closed-world. No account or key.
+
+| Tool | Input | Returns |
+|---|---|---|
+| `product_lookup` | `ean`: one EAN-13, EAN-8 or 12-digit UPC-A barcode (check digit validated) | name, brand, manufacturer website (when known), category, recorded attributes, recall notices linked to that barcode (agency, date, reason, notice link), the URL of the product's page on myproduct.guru |
+| `search` | `query`: a barcode or words (e.g. "power bank") | published products and recall notices with ids for `fetch` |
+| `fetch` | `id` from `search` (`p:<ean>` or `r:<recall>`) | one product or one recall notice |
+| `recall_search` | any of `brand`, `category`, `country` (two-letter code of the issuing country), `since` (YYYY-MM-DD), `limit` (1-10) | official recall notices, newest first (up to 10): agency, date, short summary, the agency's notice link and the ProductGuru page to cite. `brand` and `category` are exact matches on the agency's own fields; about a quarter of notices have no brand field, so a brand list is never complete; check the agency's own register |
+| `repair_help` | `brand` + `error_code` (optional `appliance`: washer or dishwasher), and/or `country` (two-letter EU code) | meaning of the code, the checks the maker publishes, official sources (30 codes, 8 brands); with `country`, a link to the EU repair-rights overview (no country pages yet) |
+| `repair_nearby` | `repair_type` or `ean`, plus `city`, `postcode`+`country`, or `lat`+`lon` | up to 10 repairers (OpenStreetMap and ADEME data; postcode works in the 27 EU countries, city names for about 2,900 cities, most in France) with distance, address, website, opening hours and source line |
 
 ## What it does not do
 
 - It returns no prices, offers, images, reviews or marketing descriptions.
-- It gives no medical, legal or financial advice. Medicines are not covered.
-- When ProductGuru has no published page for a barcode, the answer says so and makes no statement about recalls.
-- A product without a linked notice is not a safety guarantee: many official notices carry no barcode. The agency
-  is always the source of a recall; confirm any single case with the agency.
-- One barcode per call. There is no search or browse.
+- It gives no medical, legal or financial advice. Medicines are not covered. `repair_help` gives information,
+  not legal advice.
+- When ProductGuru has no published page for a barcode, the answer says so; recall notices linked to that
+  barcode are still returned.
+- A product without a linked notice is not a safety guarantee: many official notices carry no barcode, and no
+  match in `recall_search` means no matching notice in the registers ProductGuru indexes. The agency is always
+  the source of a recall; confirm any single case with the agency.
+- Error-code coverage is 30 washer and dishwasher codes from 8 brands; an empty answer states the current
+  coverage. Some recall notices are withheld from `recall_search` when their text carries marketplace or price
+  data (the answer says how many). City names work where ProductGuru has a repair page for that city (most are in France);
+  elsewhere use a postcode.
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## Limits
 
-Fair use: 20 look-ups per minute and 200 per day per client. For a higher limit, write to
+Fair use: 20 calls per minute and 200 per day per client. For a higher limit, write to
 support@myproduct.guru.
 
 ## Privacy
 
-The server logs, per call, a salted hash of the client address, the barcode, the result and the latency, kept
-for 30 days. It receives only the barcode, not your conversation. Full policy: https://myproduct.guru/privacy
+The server keeps a call log (tool, barcode, result, response time and a salted hash of the client address or
+MCP session) for 30 days. Search words that assistants send are kept for 14 days after anything that could
+identify a person is removed, with no address, hash or session. A location given to `repair_nearby` is rounded
+to about 1 km, used only to find repairers and never stored. The server receives the tool input, not your
+conversation. Like every request to the site, the call also appears in the web server log (IP address, time, no tool input), kept up to 90 days. Full policy: https://myproduct.guru/privacy
 
 ## Licence
 

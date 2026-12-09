@@ -31,8 +31,10 @@ transport Streamable HTTP → Add Server.
 
 ## Check that it works
 
-The server exposes one tool, `product_lookup`, with one argument, `ean` (an EAN-13, EAN-8 or 12-digit UPC-A
-barcode). Call it with `5908274117071`: the answer names a two-arm steering wheel puller by ENERGY. Call it with
-`3000121297768`: the answer lists two official recall notices from RappelConso (France).
+The server exposes six read-only tools: `product_lookup`, `search`, `fetch`, `recall_search`, `repair_help`
+and `repair_nearby`. Call `product_lookup` with `ean` `5908274117071`: the answer names a two-arm steering wheel
+puller by ENERGY. Call it with `3000121297768`: the answer lists two official recall notices from RappelConso
+(France). Call `repair_help` with brand `Bosch` and error_code `E15`: the answer explains the dishwasher's flood
+protection code.
 
-Fair use: 20 look-ups per minute and 200 per day per client.
+Fair use: 20 calls per minute and 200 per day per client.
