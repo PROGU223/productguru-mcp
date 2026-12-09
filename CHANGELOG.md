@@ -5,10 +5,10 @@ The server runs at `https://myproduct.guru/mcp`; this file records changes to th
 ## 2026-12-09 (registry version 1.0.3)
 
 - New tool `recall_search`: official recall notices filtered by issuing country, publication date, product
-  category and/or brand (exact match on the agency's own fields), newest first, up to 10 per call, each with the
-  agency, date, short summary and the agency's own notice link.
+  category and/or brand (whole word in the agency's brand field or the product name), newest first, up to 10 per
+  call, each with the issuing authority where the result states it, date, short summary and the notice link where available.
 - New tool `repair_help`: meaning of 30 common washing-machine and dishwasher error codes from 8 brands, with
-  the checks the maker publishes and official sources; with `country`, a link to the EU repair-rights overview.
+  the checks the maker publishes and official sources, and a link to the EU repair-rights overview.
 - `repair_nearby` now also accepts a city name (`city`; about 2,900 cities, most in France) and plain words for the repair type (e.g. "washing
   machine", "e-bike"), and returns the matching ProductGuru city page and any official repair bonus scheme open
   today.
