@@ -2,6 +2,14 @@
 
 The server runs at `https://myproduct.guru/mcp`; this file records changes to the tools it exposes.
 
+## 2026-12-13 (extension and plugin 1.2.0)
+
+- New tool `where_to_buy`: for one barcode, the recall check plus the marketplaces whose catalogue held the
+  barcode when ProductGuru last checked (eMAG RO/BG/HU, Kaufland DE, Allegro PL), each with a link and the date of
+  the check, and the marketplaces where it was not found or not checked. No prices. Medical and food-supplement
+  products get no marketplace links.
+- Gemini extension, Cursor plugin manifest and README updated to seven tools.
+
 ## 2026-12-09 (registry version 1.0.3)
 
 - New tool `recall_search`: official recall notices filtered by issuing country, publication date, product

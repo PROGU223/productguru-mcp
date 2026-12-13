@@ -6,6 +6,11 @@ agency's notice is the authoritative record.
 - `product_lookup`: one barcode per call (EAN-13, EAN-8 or 12-digit UPC-A, check digit validated). Name, brand,
   category, recorded specifications and any government recall notice linked to the barcode (agency, date, stated
   reason, link to the agency's notice).
+- `where_to_buy`: one barcode per call. The recall check plus the marketplaces whose catalogue held the barcode
+  when ProductGuru last checked (`in_catalogue_on`: channel, country, link, `as_of` date; a `search` link opens
+  that marketplace's search for the barcode), and `not_found_on` / `not_checked_on`. Coverage: eMAG RO/BG/HU,
+  Kaufland DE, Allegro PL. No prices: the user opens the link to see offers. Give the recall result first.
+  Medical and food-supplement products get no marketplace links.
 - `search` / `fetch`: find products and recall notices by words or barcode, then fetch one by its id.
 - `recall_search`: recall notices by issuing country, date (YYYY-MM-DD), category and/or brand, newest first,
   up to 10. Brand matches as a whole word in the brand field or product name; a brand list may still be

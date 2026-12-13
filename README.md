@@ -9,7 +9,9 @@ extension, a Cursor plugin manifest and setup notes for other MCP clients.
 Give it a barcode and it returns what ProductGuru has recorded for that product: name, brand, category and
 recorded specifications such as dimensions, weight or model number, plus any product-safety recall notice linked
 to that barcode in the government registers ProductGuru follows, with the agency's name, the date, the stated
-reason and a link to the agency's own notice. It can also filter those recall notices by issuing country, date, product category or brand, explain 30
+reason and a link to the agency's own notice. For a barcode it can also say which online marketplaces held it in
+their catalogue when ProductGuru last checked (eMAG Romania, Bulgaria and Hungary, Kaufland Germany, Allegro Poland),
+with a link and the date, and no prices. It can also filter those recall notices by issuing country, date, product category or brand, explain 30
 common washing-machine and dishwasher error codes from 8 brands, and list repairers in the EU.
 
 ProductGuru compiles public notices; it is not a government body. The issuing agency's notice is the record.
@@ -107,6 +109,7 @@ The server is also listed in the [Official MCP Registry](https://registry.modelc
 
 - "Look up the barcode 3000121297768. Has it been recalled?"
 - "What product is EAN 5908274117071?"
+- "Where can I buy barcode 0818290018311, and has it been recalled?"
 - "Show recall notices for the brand IKEA published since 2024-01-01."
 - "My Bosch dishwasher shows E15. What does it mean?"
 - "Find a washing-machine repairer in Lyon."
@@ -118,6 +121,7 @@ All tools are read-only, non-destructive, idempotent and closed-world. No accoun
 | Tool | Input | Returns |
 |---|---|---|
 | `product_lookup` | `ean`: one EAN-13, EAN-8 or 12-digit UPC-A barcode (check digit validated) | name, brand, manufacturer website (when known), category, recorded attributes, recall notices linked to that barcode (agency, date, reason, notice link), the URL of the product's page on myproduct.guru |
+| `where_to_buy` | `ean`: one barcode (as for `product_lookup`); optional `country` | the recall check (agency, date, hazard, notice link) and the marketplaces whose catalogue held the barcode when last checked (`in_catalogue_on`: channel, country, link, `link_kind` product_page or search, `as_of` date), plus `not_found_on` and `not_checked_on`. Coverage: eMAG RO/BG/HU, Kaufland DE, Allegro PL. No prices; medical and food-supplement products get no marketplace links |
 | `search` | `query`: a barcode or words (e.g. "power bank") | published products and recall notices with ids for `fetch` |
 | `fetch` | `id` from `search` (`p:<ean>` or `r:<recall>`) | one product or one recall notice |
 | `recall_search` | any of `brand`, `category`, `country` (two-letter code of the issuing country), `since` (YYYY-MM-DD), `limit` (1-10) | official recall notices, newest first (up to 10): issuing authority (where stated), date, short summary, the authority's notice link where available, and the ProductGuru page to cite. `brand` matches as a whole word in the authority's brand field or the product name; `category` is an exact match. A brand list may still be incomplete; check the authority's own register |
@@ -126,7 +130,8 @@ All tools are read-only, non-destructive, idempotent and closed-world. No accoun
 
 ## What it does not do
 
-- It returns no prices, offers, images, reviews or marketing descriptions.
+- It returns no prices, images, reviews or marketing descriptions, and has no checkout. `where_to_buy` links say
+  where a product was listed, not that it is in stock or at what price.
 - It gives no medical, legal or financial advice. Medicines are not covered. `repair_help` gives information,
   not legal advice.
 - When ProductGuru has no published page for a barcode, the answer says so; recall notices linked to that
