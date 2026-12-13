@@ -4,7 +4,7 @@
 
 A public, read-only MCP server at `https://myproduct.guru/mcp` (Streamable HTTP, no account, no API key).
 This repository holds its client configuration: a [Gemini CLI](https://github.com/google-gemini/gemini-cli)
-extension, a Cursor plugin manifest and setup notes for other MCP clients.
+extension, a Grok Build (formerly Cursor) plugin manifest and setup notes for other MCP clients.
 
 Give it a barcode and it returns what ProductGuru has recorded for that product: name, brand, category and
 recorded specifications such as dimensions, weight or model number, plus any product-safety recall notice linked
@@ -62,7 +62,7 @@ claude mcp add --transport http productguru https://myproduct.guru/mcp
 
 **Claude (web and desktop):** Settings → Connectors → Add custom connector → URL `https://myproduct.guru/mcp`.
 
-**Cursor:** add to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
+**Grok Build (formerly Cursor):** one-click install: [Add to Grok Build](cursor://anysphere.cursor-deeplink/mcp/install?name=productguru&config=eyJ1cmwiOiJodHRwczovL215cHJvZHVjdC5ndXJ1L21jcCJ9) (opens the app; also listed in the community directory at https://grok-build.directory/plugins/productguru). Or add it by hand to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
 
 ```json
 {
