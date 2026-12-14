@@ -111,7 +111,11 @@ The server is also listed in the [Official MCP Registry](https://registry.modelc
 - "What product is EAN 5908274117071?"
 - "Where can I buy barcode 0818290018311, and has it been recalled?"
 - "Show recall notices for the brand IKEA published since 2024-01-01."
+- "My Bosch washing machine shows E18. What does it mean, and where can I get it repaired near Brno?"
 - "My Bosch dishwasher shows E15. What does it mean?"
+- "Where can I get an iPhone screen repaired near Vienna?"
+- "Find a bike repair shop near postcode 11000 in Czechia."
+- "Who repairs TVs near Berlin, and what are my repair rights in the EU?"
 - "Find a washing-machine repairer in Lyon."
 
 ## Tools
