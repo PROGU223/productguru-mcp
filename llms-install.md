@@ -31,8 +31,8 @@ transport Streamable HTTP → Add Server.
 
 ## Check that it works
 
-The server exposes seven read-only tools: `product_lookup`, `where_to_buy`, `search`, `fetch`, `recall_search`,
-`repair_help` and `repair_nearby`. Call `product_lookup` with `ean` `5908274117071`: the answer names a two-arm steering wheel
+The server exposes eight read-only tools: `product_lookup`, `where_to_buy`, `search`, `fetch`, `recall_search`,
+`repair_help`, `repair_nearby` and `car_code`. Call `product_lookup` with `ean` `5908274117071`: the answer names a two-arm steering wheel
 puller by ENERGY. Call it with `3000121297768`: the answer lists two official recall notices from RappelConso
 (France). Call `repair_help` with brand `Bosch` and error_code `E15`: the answer explains the dishwasher's flood
 protection code. Call `where_to_buy` with `ean` `0818290018311`: the answer gives the recall check and lists

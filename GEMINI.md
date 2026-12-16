@@ -15,12 +15,16 @@ agency's notice is the authoritative record.
 - `recall_search`: recall notices by issuing country, date (YYYY-MM-DD), category and/or brand, newest first,
   up to 10. Brand matches as a whole word in the brand field or product name; a brand list may still be
   incomplete, so point to the agency's own register.
-- `repair_help`: meaning of a washing-machine or dishwasher error code (brand + code; 30 codes, 8 brands) with
-  the checks the maker publishes and a link to the EU repair-rights overview. Information only.
+- `repair_help`: general meaning of an appliance error code (brand + code; washers, dishwashers, dryers, ovens, cooktops, fridges, microwaves, combi boilers, heat pumps and robot vacuums) with steps, safe checks, when to call a technician, the maker's support page
+  and a link to the EU repair-rights overview. Information only.
+- `car_code`: general information on a generic OBD-II trouble code or a dashboard warning light. It never judges
+  whether a car can be driven: give its `stop_first` and `safety` text to the user before anything else.
 - `repair_nearby`: repairers near a postcode + country (27 EU countries), lat/lon, or a city name (about
   2,900 cities, most in France).
 
 Rules for answers:
+- Show the user the links from the answer: `url` (the ProductGuru page) and, where present,
+  `official_source_url` (the authority's or the maker's own page, where the recall or code meaning is verified).
 - A "not found" product answer means ProductGuru has no published page for that barcode.
 - No linked or matching notice is not a safety guarantee: many official notices carry no barcode.
 - Medicines are not covered. No medical, legal or financial advice. Fair-use limit: 20 calls per minute.

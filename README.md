@@ -11,8 +11,13 @@ recorded specifications such as dimensions, weight or model number, plus any pro
 to that barcode in the government registers ProductGuru follows, with the agency's name, the date, the stated
 reason and a link to the agency's own notice. For a barcode it can also say which online marketplaces held it in
 their catalogue when ProductGuru last checked (eMAG Romania, Bulgaria and Hungary, Kaufland Germany, Allegro Poland),
-with a link and the date, and no prices. It can also filter those recall notices by issuing country, date, product category or brand, explain 30
-common washing-machine and dishwasher error codes from 8 brands, and list repairers in the EU.
+with a link and the date, and no prices. It can also filter those recall notices by issuing country, date, product category or brand, explain
+appliance error codes (washers, dishwashers, dryers, ovens, cooktops, fridges, microwaves, combi boilers, heat pumps and robot vacuums), explain generic OBD-II car trouble codes and
+dashboard warning lights, and list repairers in the EU.
+
+Most answers carry links: `url`, the matching public page on myproduct.guru (a product page there shows a basic
+card; recall, repair and error-code pages are open in full), and, where one exists, `official_source_url`, the
+issuing authority's or the maker's own page, where a recall or an error-code meaning can be verified.
 
 ProductGuru compiles public notices; it is not a government body. The issuing agency's notice is the record.
 
@@ -113,6 +118,7 @@ The server is also listed in the [Official MCP Registry](https://registry.modelc
 - "Show recall notices for the brand IKEA published since 2024-01-01."
 - "My Bosch washing machine shows E18. What does it mean, and where can I get it repaired near Brno?"
 - "My Bosch dishwasher shows E15. What does it mean?"
+- "My car shows the code P0420. What does it mean?"
 - "Where can I get an iPhone screen repaired near Vienna?"
 - "Find a bike repair shop near postcode 11000 in Czechia."
 - "Who repairs TVs near Berlin, and what are my repair rights in the EU?"
@@ -124,27 +130,28 @@ All tools are read-only, non-destructive, idempotent and closed-world. No accoun
 
 | Tool | Input | Returns |
 |---|---|---|
-| `product_lookup` | `ean`: one EAN-13, EAN-8 or 12-digit UPC-A barcode (check digit validated) | name, brand, manufacturer website (when known), category, recorded attributes, recall notices linked to that barcode (agency, date, reason, notice link), the URL of the product's page on myproduct.guru |
+| `product_lookup` | `ean`: one EAN-13, EAN-8 or 12-digit UPC-A barcode (check digit validated) | name, brand, manufacturer website (when known), category, recorded attributes, recall notices linked to that barcode (agency, date, reason, notice link as `notice_url` and `official_source_url`), and `url`, the product's page on myproduct.guru |
 | `where_to_buy` | `ean`: one barcode (as for `product_lookup`); optional `country` | the recall check (agency, date, hazard, notice link) and the marketplaces whose catalogue held the barcode when last checked (`in_catalogue_on`: channel, country, link, `link_kind` product_page or search, `as_of` date), plus `not_found_on` and `not_checked_on`. Coverage: eMAG RO/BG/HU, Kaufland DE, Allegro PL. No prices; medical and food-supplement products get no marketplace links |
-| `search` | `query`: a barcode or words (e.g. "power bank") | published products and recall notices with ids for `fetch` |
+| `search` | `query`: a barcode or words (e.g. "power bank") | published products and recall notices, each with its page `url` and an id for `fetch` |
 | `fetch` | `id` from `search` (`p:<ean>` or `r:<recall>`) | one product or one recall notice |
-| `recall_search` | any of `brand`, `category`, `country` (two-letter code of the issuing country), `since` (YYYY-MM-DD), `limit` (1-10) | official recall notices, newest first (up to 10): issuing authority (where stated), date, short summary, the authority's notice link where available, and the ProductGuru page to cite. `brand` matches as a whole word in the authority's brand field or the product name; `category` is an exact match. A brand list may still be incomplete; check the authority's own register |
-| `repair_help` | `brand` + `error_code` (optional `appliance`: washer or dishwasher), and/or `country` (two-letter EU code) | meaning of the code, the checks the maker publishes, official sources (30 codes, 8 brands), and a link to the EU repair-rights overview (no country pages yet) |
-| `repair_nearby` | `repair_type` or `ean`, plus `city`, `postcode`+`country`, or `lat`+`lon` | up to 10 repairers (OpenStreetMap and ADEME data; postcode works in the 27 EU countries, city names for about 2,900 cities, most in France) with distance, address, website, opening hours and source line |
+| `recall_search` | any of `brand`, `category`, `country` (two-letter code of the issuing country), `since` (YYYY-MM-DD), `limit` (1-10) | official recall notices, newest first (up to 10): issuing authority (where stated), date, short summary, the authority's notice link (`notice_url`, also given as `official_source_url`), and `url`, the ProductGuru page for the notice. `brand` matches as a whole word in the authority's brand field or the product name; `category` is an exact match. A brand list may still be incomplete; check the authority's own register |
+| `repair_help` | `brand` + `error_code` (optional `appliance`), and/or `country` (two-letter EU code) | general meaning of the code, steps and safe checks, when to call a technician, the maker's support page (`official_sources`, first one also as `official_source_url`), `url` of the ProductGuru page for the code where one exists (washing-machine and dishwasher codes), and a link to the EU repair-rights overview. Coverage: washers, dishwashers, dryers, ovens, cooktops, fridges, microwaves, combi boilers, heat pumps and robot vacuums; brands include AEG, Baxi, Bosch, Electrolux, GE, Hoover, Hotpoint, Ideal, LG, Samsung, Siemens, Vaillant, Viessmann, Whirlpool and iRobot. An unknown code gets a plain "no checked page" answer |
+| `car_code` | `code`: a generic OBD-II trouble code (e.g. P0420; several may be given) or the name or colour of a dashboard warning light | general information in ProductGuru's own words: what the code or light refers to, common causes, simple first checks, how to find a car repairer. It does not judge whether a car can be driven; a red or flashing light or a described symptom such as a fuel smell, smoke, brake or oil-pressure trouble gets a stop-and-get-help answer first. Manufacturer-specific codes (P1xxx etc.) are recognised but not interpreted |
+| `repair_nearby` | `repair_type` or `ean`, plus `city`, `postcode`+`country`, or `lat`+`lon` | up to 10 repairers (OpenStreetMap and ADEME data; postcode works in the 27 EU countries, city names for about 2,900 cities, most in France) with distance, address, website, opening hours and source line, plus `url`, the ProductGuru page listing repairers for that town |
 
 ## What it does not do
 
 - It returns no prices, images, reviews or marketing descriptions, and has no checkout. `where_to_buy` links say
   where a product was listed, not that it is in stock or at what price.
 - It gives no medical, legal or financial advice. Medicines are not covered. `repair_help` gives information,
-  not legal advice.
+  not legal advice. `car_code` gives general information, not a diagnosis, and never says a car is safe to drive.
 - When ProductGuru has no published page for a barcode, the answer says so; recall notices linked to that
   barcode are still returned.
 - A product without a linked notice is not a safety guarantee: many official notices carry no barcode, and no
   match in `recall_search` means no matching notice in the registers ProductGuru indexes. The agency is always
   the source of a recall; confirm any single case with the agency.
-- Error-code coverage is 30 washer and dishwasher codes from 8 brands; an empty answer states the current
-  coverage. Some recall notices are withheld from `recall_search` when their text carries marketplace or price
+- Error-code coverage is limited to the appliances and brands listed above, and `car_code` covers generic
+  OBD-II codes only; an empty answer states the current coverage. Some recall notices are withheld from `recall_search` when their text carries marketplace or price
   data (the answer says how many). City names work where ProductGuru has a repair page for that city (most are in France);
   elsewhere use a postcode.
 

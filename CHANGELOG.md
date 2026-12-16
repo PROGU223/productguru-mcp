@@ -2,6 +2,19 @@
 
 The server runs at `https://myproduct.guru/mcp`; this file records changes to the tools it exposes.
 
+## 2026-12-16 (extension and plugin 1.3.0)
+
+- New tool `car_code`: general information on generic OBD-II trouble codes and dashboard warning lights, in
+  ProductGuru's own words. It does not judge whether a car can be driven; red or flashing lights and described
+  danger symptoms get a stop-and-get-help answer first.
+- `repair_help` covers more appliances (washers, dishwashers, dryers, ovens, cooktops, fridges, microwaves, combi boilers, heat pumps and robot vacuums)
+  and more brands, with steps, safe checks and when to call a technician.
+- Links in most answers: `url` (the matching public page on myproduct.guru) and, where one exists,
+  `official_source_url` (the issuing authority's or the maker's own page). A stop-and-get-help `car_code`
+  answer carries no link. Our page links carry
+  `utm_source=productguru_mcp` so visits from assistants can be counted; no personal data is attached.
+- Documentation updated to eight tools.
+
 ## 2026-12-13 (extension and plugin 1.2.0)
 
 - New tool `where_to_buy`: for one barcode, the recall check plus the marketplaces whose catalogue held the
