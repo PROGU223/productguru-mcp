@@ -4,7 +4,7 @@
 
 A public, read-only MCP server at `https://myproduct.guru/mcp` (Streamable HTTP, no account, no API key).
 This repository holds its client configuration: a [Gemini CLI](https://github.com/google-gemini/gemini-cli)
-extension, a Grok Build (formerly Cursor) plugin manifest and setup notes for other MCP clients.
+extension, a Google Antigravity plugin, a Grok Build (formerly Cursor) plugin manifest and setup notes for other MCP clients.
 
 Give it a barcode and it returns what ProductGuru has recorded for that product: name, brand, category and
 recorded specifications such as dimensions, weight or model number, plus any product-safety recall notice linked
@@ -53,6 +53,14 @@ or run:
 ```bash
 gemini mcp add --transport http productguru https://myproduct.guru/mcp
 ```
+
+## Install in Google Antigravity
+
+```bash
+agy plugin install https://github.com/PROGU223/productguru-mcp
+```
+
+This adds the ProductGuru tools and the `product-recall-check` skill. No account or API key is needed.
 
 ## Other MCP clients
 

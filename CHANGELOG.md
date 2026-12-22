@@ -2,6 +2,11 @@
 
 The server runs at `https://myproduct.guru/mcp`; this file records changes to the tools it exposes.
 
+## 2026-12-22 (extension and plugin 1.3.1)
+
+- Google Antigravity plugin added (`plugin.json`, `mcp_config.json`) with the `product-recall-check` skill.
+- Publisher is now CEA Product Guru s.r.o. The tools and the server address are unchanged.
+
 ## 2026-12-16 (extension and plugin 1.3.0)
 
 - New tool `car_code`: general information on generic OBD-II trouble codes and dashboard warning lights, in

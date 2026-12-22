@@ -1,6 +1,6 @@
 {
   "name": "productguru-mcp",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Look up a product by EAN or UPC barcode and check linked government recall notices; see which marketplaces list it (links, no prices); search recall notices by brand, category, country or date; appliance error codes and generic car trouble codes; EU repair finder. Read-only, no account.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
