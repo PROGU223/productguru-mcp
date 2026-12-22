@@ -21,6 +21,25 @@ issuing authority's or the maker's own page, where a recall or an error-code mea
 
 ProductGuru compiles public notices; it is not a government body. The issuing agency's notice is the record.
 
+## Android app
+
+[**ProductGuru: Barcode & Recalls** on Google Play](https://play.google.com/store/apps/details?id=guru.myproduct.app)
+
+The same recall data for people who would rather scan than type:
+
+- Scan an EAN, UPC or GTIN barcode with the camera, or enter the digits.
+- See the product facts on file and any official recall notice that matches the barcode, with the authority, the date, the
+  stated hazard and a link to the original notice.
+- Search by product name or brand.
+- Save products to a list on your phone. While you use the app, they are checked again against the latest recall notices.
+
+No account is needed. A product without a matching notice is not a safety guarantee; the authority's own notice is the record.
+
+## Fixing an appliance?
+
+[RepairBot](https://repairbot.org) is our guided helper for appliance error codes: choose the appliance and the code, see what
+you can safely check yourself, and find a repairer nearby where we have listings.
+
 ## Install in Gemini CLI
 
 ```bash
