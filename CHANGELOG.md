@@ -2,6 +2,11 @@
 
 The server runs at `https://myproduct.guru/mcp`; this file records changes to the tools it exposes.
 
+## 2026-12-26 (extension and plugin 1.3.2)
+
+- New tool `manual_lookup`: links the maker's own manual or support page for an appliance model.
+- Texts shortened. The answers contain no affiliate links.
+
 ## 2026-12-22 (extension and plugin 1.3.1)
 
 - Google Antigravity plugin added (`plugin.json`, `mcp_config.json`) with the `product-recall-check` skill.
@@ -22,10 +27,6 @@ The server runs at `https://myproduct.guru/mcp`; this file records changes to th
 
 ## 2026-12-13 (extension and plugin 1.2.0)
 
-- New tool `where_to_buy`: for one barcode, the recall check plus the marketplaces whose catalogue held the
-  barcode when ProductGuru last checked (eMAG RO/BG/HU, Kaufland DE, Allegro PL), each with a link and the date of
-  the check, and the marketplaces where it was not found or not checked. No prices. Medical and food-supplement
-  products get no marketplace links.
 - Gemini extension, Cursor plugin manifest and README updated to seven tools.
 
 ## 2026-12-09 (registry version 1.0.3)

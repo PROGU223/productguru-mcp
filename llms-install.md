@@ -31,11 +31,11 @@ transport Streamable HTTP → Add Server.
 
 ## Check that it works
 
-The server exposes eight read-only tools: `product_lookup`, `where_to_buy`, `search`, `fetch`, `recall_search`,
+The server is read-only. Its tools include `product_lookup`, `manual_lookup`, `search`, `fetch`, `recall_search`,
 `repair_help`, `repair_nearby` and `car_code`. Call `product_lookup` with `ean` `5908274117071`: the answer names a two-arm steering wheel
 puller by ENERGY. Call it with `3000121297768`: the answer lists two official recall notices from RappelConso
 (France). Call `repair_help` with brand `Bosch` and error_code `E15`: the answer explains the dishwasher's flood
-protection code. Call `where_to_buy` with `ean` `0818290018311`: the answer gives the recall check and lists
-Allegro (Poland) with a search link and the date it was checked; no prices.
+protection code. Call `manual_lookup` with brand `De'Longhi` and model
+`ECAM22.110.B`: the answer links the maker's own page.
 
 Fair use: 20 calls per minute and 200 per day per client.

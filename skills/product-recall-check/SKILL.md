@@ -1,13 +1,13 @@
 ---
 name: product-recall-check
-description: Use when the user asks what a product is from its barcode (EAN-13, EAN-8, UPC-A), whether a product has been recalled or has a safety notice, wants recall notices for a brand, category, country or period, has a household-appliance error code, a car trouble code (e.g. P0420) or a dashboard warning light, or needs a repairer in the EU, or asks where a product with a known barcode can be bought. Uses the ProductGuru tools product_lookup, where_to_buy, search, fetch, recall_search, repair_help, car_code and repair_nearby.
+description: Use when the user asks what a product is from its barcode (EAN-13, EAN-8, UPC-A), whether a product has been recalled or has a safety notice, wants recall notices for a brand, category, country or period, has a household-appliance error code, a car trouble code (e.g. P0420) or a dashboard warning light, or needs a repairer in the EU. Uses the ProductGuru tools product_lookup, manual_lookup, search, fetch, recall_search, repair_help, car_code and repair_nearby.
 ---
 
 # Product and recall checks with ProductGuru
 
 ## Which tool
 - A barcode (8, 12 or 13 digits) → call `product_lookup` with that barcode. One barcode per call.
-- "Where can I buy" a product with a barcode → call `where_to_buy` with that barcode. It returns the recall check and the marketplaces whose catalogue held the barcode when ProductGuru last checked (`in_catalogue_on`: channel, country, link, `as_of` date; a `search` link opens that marketplace's search for the barcode), plus `not_found_on` and `not_checked_on`. Give the recall result first. There are no prices: tell the user to open the link to see offers, and say coverage is partial (eMAG RO/BG/HU, Kaufland DE, Allegro PL). If a link is marked as an affiliate link, say so in one short line (ProductGuru may earn a commission). Medical and food-supplement products get no marketplace links; tobacco, alcohol, weapons and adult products get no eBay link.
+- A manual for an appliance → call `manual_lookup` with brand and the model code from the rating plate. It links the maker's own page.
 - A product name or type in words → call `search` (it searches product names and returns linked notices), then `fetch` for the records you will quote. For recalls by brand, category, country or date use `recall_search`.
 - Recall notices filtered by brand, category, issuing country (two-letter code) or date → call `recall_search`. Brand matches as a whole word in the agency's brand field or the product name; category is an exact match. Say that the list may be incomplete and point to the issuing agencies' registers; never present it as complete.
 - A household-appliance error code (washer, dishwasher, dryer, oven, fridge, boiler and more) → call `repair_help` with brand + error_code (add appliance when the code exists on more than one). It links the EU repair-rights overview (no per-country pages yet); say it is information, not legal advice.
@@ -24,5 +24,5 @@ description: Use when the user asks what a product is from its barcode (EAN-13, 
 ## Limits
 - No medical, legal or financial advice. For a health problem, point to a doctor or the health authority; for a refund or return, to the seller or manufacturer and the recall notice's own instructions.
 - Medicines are not covered.
-- ProductGuru returns no prices or images and has no checkout; some retailer links are affiliate links; do not present it as a shop. Marketplace links from `where_to_buy` say where the product was listed, not that it is in stock or at what price.
+- ProductGuru returns no prices or images and has no checkout; do not present it as a shop. The answers contain no affiliate links.
 - End product answers with a link to the ProductGuru page the tool returns, so the user can check the source.
