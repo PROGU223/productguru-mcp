@@ -2,6 +2,11 @@
 
 The server runs at `https://myproduct.guru/mcp`; this file records changes to the tools it exposes.
 
+## 2026-12-27 (extension and plugin 1.3.3)
+
+- New tool `energy_label`: EU energy label data for a brand and model code, from a copy of the European Commission's
+  EPREL register, with a link to the official page.
+
 ## 2026-12-26 (extension and plugin 1.3.2)
 
 - New tool `manual_lookup`: links the maker's own manual or support page for an appliance model.

@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "productguru",
   "displayName": "ProductGuru",
-  "version": "1.3.2",
-  "description": "Appliance error codes with safe steps, product recall notices with links to the issuing authority, barcode lookup and an EU repair finder. Read-only, no account.",
+  "version": "1.3.3",
+  "description": "Appliance error codes with safe steps, product recall notices with links to the issuing authority, barcode lookup, EU energy label data and an EU repair finder. Read-only, no account.",
   "author": {
     "name": "CEA Product Guru s.r.o.",
     "email": "support@myproduct.guru",
@@ -16,7 +16,8 @@
   "suggestedPrompts": [
     "My Bosch washing machine shows E18. What does it mean and what can I safely check?",
     "Which product recalls were published in Germany this month?",
-    "Find a repairer near 10115 Berlin"
+    "Find a repairer near 10115 Berlin",
+    "What energy class is the Bosch SMS4HMW09E dishwasher?"
   ],
   "keywords": [
     "barcode",
@@ -29,6 +30,8 @@
     "mcp",
     "repair",
     "right-to-repair",
-    "error-codes"
+    "error-codes",
+    "energy-label",
+    "eprel"
   ]
 }
