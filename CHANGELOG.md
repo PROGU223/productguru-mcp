@@ -2,6 +2,11 @@
 
 The server runs at `https://myproduct.guru/mcp`; this file records changes to the tools it exposes.
 
+## 2026-12-29 (extension and plugin 1.3.4)
+
+- New tool `eco_label`: checks whether a product is listed in the EU Ecolabel catalogue of the European Commission,
+  by barcode or by name. A name returns entries to compare, never a "yes".
+
 ## 2026-12-27 (extension and plugin 1.3.3)
 
 - New tool `energy_label`: EU energy label data for a brand and model code, from a copy of the European Commission's

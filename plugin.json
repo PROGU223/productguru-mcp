@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "productguru",
   "displayName": "ProductGuru",
-  "version": "1.3.3",
-  "description": "Appliance error codes with safe steps, product recall notices with links to the issuing authority, barcode lookup, EU energy label data and an EU repair finder. Read-only, no account.",
+  "version": "1.3.4",
+  "description": "Appliance error codes with safe steps, product recall notices with links to the issuing authority, barcode lookup, EU energy label data, EU Ecolabel check and an EU repair finder. Read-only, no account.",
   "author": {
     "name": "CEA Product Guru s.r.o.",
     "email": "support@myproduct.guru",
