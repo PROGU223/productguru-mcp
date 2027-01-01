@@ -1,0 +1,6 @@
+title: ProductGuru for developers
+description: Recall API and MCP server by ProductGuru, free and without a key
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
